@@ -1,0 +1,15 @@
+import pandas as pd
+from sklearn.impute import SimpleImputer
+#sample dataset with missing values
+data={'Age':[25,30,None,28],
+      'salary':[500000,None,600000,52000] # Adjusted salary list to match Age list length
+}
+df=pd.DataFrame(data)
+print("original Data:")
+print(df)
+#creating the Imputation model
+imputer=SimpleImputer(strategy='mean')
+#fitting and trasforming the data
+df_imputed=pd.DataFrame(imputer.fit_transform(df),columns=df.columns)
+print("\n Data After mean Imputataion:")
+print(df_imputed)
